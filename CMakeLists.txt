@@ -19,12 +19,18 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION ON)
 
 if(MSVC)
+    file(TO_NATIVE_PATH "${CMAKE_SOURCE_DIR}" _NATIVE_SRC_DIR)
     add_compile_options(
         /utf-8
         /permissive-
         /Zc:preprocessor
         /EHsc
         /MP
+        "/d1trimfile:${_NATIVE_SRC_DIR}\\"
+        "/d1trimfile:${CMAKE_SOURCE_DIR}/"
+    )
+    add_link_options(
+        "/PDBALTPATH:%_PDB%"
     )
     add_compile_definitions(
         WIN32_LEAN_AND_MEAN
